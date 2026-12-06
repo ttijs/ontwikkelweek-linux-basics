@@ -1,8 +1,8 @@
-# Linux: je website beveiligen met SSL / HTTPS (2 uur)
+# Linux basics & CLI – deel 3: je website beveiligen met SSL / HTTPS (2 uur)
 
 **Doel:** studenten begrijpen wat HTTPS en een SSL-certificaat zijn en kunnen de Apache-webserver in hun Docker-container zo instellen dat `mijnwebsite.local` bereikbaar is via **https://mijnwebsite.local**.
 
-**Voorkennis:** je hebt de opdracht **Linux basics & CLI** afgerond. Je eigen website `http://mijnwebsite.local` werkt en je hebt een logboek met alle commando's die je daarvoor hebt gebruikt.
+**Voorkennis:** je hebt **deel 1 (Linux basics & CLI)** en **deel 2 (een website op je eigen domeinnaam)** afgerond. Je eigen website `http://mijnwebsite.local` werkt en je hebt een logboek met alle commando's die je daarvoor hebt gebruikt.
 
 ## Tijdindeling (aanwijzing)
 
@@ -17,7 +17,7 @@
 ### 0) Pak je logboek erbij
 
 > 💡 **Opdracht: houd je logboek bij**
-> Ga verder in het logboek van de vorige opdracht. Maak een nieuw kopje *"SSL / HTTPS"* en noteer weer alle commando's die je uitvoert, met je opmerkingen en de antwoorden op de vragen uit deze opdracht.
+> Ga verder in het logboek van deel 1 en deel 2. Maak een nieuw kopje *"SSL / HTTPS"* en noteer weer alle commando's die je uitvoert, met je opmerkingen en de antwoorden op de vragen uit deze opdracht.
 
 Je hebt je logboek in deze opdracht echt nodig: in stap 2 maak je de container opnieuw aan, en dan ben je je website kwijt. Met je logboek zet je die zo weer terug.
 
@@ -74,7 +74,7 @@ docker exec -it apache //bin/bash
 docker exec -it apache /bin/bash
 ```
 
-- Ga in je browser naar http://mijnwebsite.local/. Krijg je je eigen pagina niet meer te zien? Dat klopt: de container is opnieuw aangemaakt en jouw aanpassingen zijn weg. **Voer met behulp van je logboek de mini-opdracht van de vorige les opnieuw uit**, tot http://mijnwebsite.local/ weer werkt.
+- Ga in je browser naar http://mijnwebsite.local/. Krijg je je eigen pagina niet meer te zien? Dat klopt: de container is opnieuw aangemaakt en jouw aanpassingen zijn weg. **Voer met behulp van je logboek de stappen van deel 2 opnieuw uit**, tot http://mijnwebsite.local/ weer werkt.
 
 > 💡 **Beantwoord in je logboek:**
 > 4. Hoe lang duurde het om je website terug te zetten met behulp van je logboek? Ontbrak er iets in je logboek?
@@ -313,14 +313,14 @@ Zoek uit hoe je voor een **echte** website, zoals `www.mijnechtewebsite.nl`, een
 | De browser kan https://mijnwebsite.local/ niet bereiken | Staat `- 443:443` in `docker-compose.yml` en heb je `docker compose up -d` uitgevoerd? Controleer op je eigen computer met `docker ps` of je `0.0.0.0:443->443/tcp` ziet. |
 | Je ziet een andere pagina dan je eigen website | Controleer `ServerName` en `DocumentRoot` in de virtual host voor `*:443`. Met `apache2ctl -S` zie je welke virtual hosts Apache kent. |
 | De browser zegt `ERR_CERT_COMMON_NAME_INVALID` | Het certificaat hoort niet bij deze domeinnaam. Maak het certificaat opnieuw (stap 4) en controleer de spelling van `mijnwebsite.local`. |
-| Iets anders werkt niet | Bekijk de laatste foutmeldingen van Apache met `tail -n 20 /var/log/apache2/error.log`. |
+| Iets anders werkt niet | Bekijk de laatste meldingen van Apache. In deze container schrijft Apache die naar de uitvoer van de container: voer op je eigen computer `docker logs --tail 20 apache` uit. |
 
 ## Inleveren
 
 > 💡 **Klaar?** Je logboek is nu compleet.
 > - Controleer of in je logboek staan: alle commando's die je hebt uitgevoerd, de antwoorden op **vraag 1 t/m 13** en je screenshots.
 > - Zet ook de complete inhoud van je bestand `mijnwebsite.local.conf` in je logboek.
-> - Sla je logboek op in je GitHub-repo van de vorige opdracht, en commit en push.
+> - Sla je logboek op in je GitHub-repo van deel 2, en commit en push.
 > - Geef je GitHub-repo door aan de docenten via het formulier.
 >
 > ⚠️ **Zet nooit je privésleutel (`mijnwebsite.local.key`) in je logboek of op GitHub!**
