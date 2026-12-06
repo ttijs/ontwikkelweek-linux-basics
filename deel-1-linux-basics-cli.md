@@ -181,10 +181,11 @@ Lijkt het op de tekening uit stap 4 (met `bonuslevel` in plaats van `level2`)? �
 **Nu wordt het leuk.** Installeer de volgende programma's. Je kunt meerdere programma's in één keer installeren door ze achter elkaar te zetten:
 
 ```bash
-apt install -y nano figlet toilet cowsay lolcat sl cmatrix htop
+apt install -y --no-install-recommends nano figlet toilet cowsay lolcat sl cmatrix htop
 ```
 
 > 💡 `-y` betekent: antwoord automatisch *yes* op de vraag of je het zeker weet.
+> `--no-install-recommends` betekent: installeer alleen wat echt nodig is, en geen extra *aanbevolen* pakketten. Zonder deze optie installeert `apt` ook toetsenbordinstellingen, en dan krijg je een vraagscherm over je toetsenbord.
 
 Probeer ze uit:
 
